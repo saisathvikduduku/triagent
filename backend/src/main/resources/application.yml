@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: triagent
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/triagent
+    username: triagent
+    password: triagent
+
+  ai:
+    # Local, free models via Ollama
+    ollama:
+      base-url: http://localhost:11434
+      init:
+        pull-model-strategy: when_missing   # downloads models on first run
+      chat:
+        options:
+          model: llama3.1
+          temperature: 0.2                  # low = factual, follows runbooks
+      embedding:
+        options:
+          model: nomic-embed-text
+
+    vectorstore:
+      pgvector:
+        initialize-schema: true             # creates the vector_store table
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768                     # nomic-embed-text output size
+
+triagent:
+  ingest-sample-runbooks: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG
