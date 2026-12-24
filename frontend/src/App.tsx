@@ -26,9 +26,10 @@ export default function App() {
     const es = new EventSource(`/api/chat/stream?question=${encodeURIComponent(question)}`);
     sourceRef.current = es;
     es.onmessage = (e) => {
+      const token: string = JSON.parse(e.data).t;
       setMessages((m) => {
         const copy = [...m];
-        copy[copy.length - 1] = { role: "assistant", text: copy[copy.length - 1].text + e.data };
+        copy[copy.length - 1] = { role: "assistant", text: copy[copy.length - 1].text + token };
         return copy;
       });
     };

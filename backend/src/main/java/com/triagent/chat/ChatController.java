@@ -1,5 +1,5 @@
 package com.triagent.chat;
-
+import java.util.Map;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -32,12 +32,14 @@ public class ChatController {
         return new ChatResponse(answer);
     }
 
-    /** Streaming call (Server-Sent Events): tokens arrive as the model generates them. */
+    /** Streaming call (Server-Sent Events). Each token is sent as JSON {"t":"..."}
+     *  so leading spaces and newlines survive the SSE format. */
     @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<String> stream(@RequestParam @NotBlank @Size(max = 2000) String question) {
+    public Flux<Map<String, String>> stream(@RequestParam @NotBlank @Size(max = 2000) String question) {
         return chatClient.prompt()
                 .user(question)
                 .stream()
-                .content();
+                .content()
+                .map(token -> Map.of("t", token));
     }
 }
