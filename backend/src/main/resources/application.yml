@@ -10,7 +10,7 @@ spring:
       max-request-size: 20MB
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/triagent
+    url: jdbc:postgresql://localhost:5433/triagent
     username: triagent
     password: triagent
 
