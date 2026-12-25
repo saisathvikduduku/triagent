@@ -23,6 +23,20 @@ services:
     volumes:
       - ollama:/root/.ollama
 
+  backend:
+    build: ./backend
+    container_name: triagent-backend
+    profiles: [ "full" ]          # only starts with --profile full
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/triagent
+      SPRING_AI_OLLAMA_BASE_URL: http://ollama:11434
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama: { condition: service_started }
+
 volumes:
   pgdata:
   ollama:
