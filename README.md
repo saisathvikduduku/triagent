@@ -1,5 +1,7 @@
 # Triagent - AI incident copilot
 
+![CI](https://github.com/saisathvikduduku/triagent/actions/workflows/ci.yml/badge.svg)
+
 Triagent answers on-call questions from your team's runbooks. Describe an incident
 ("checkout is timing out") and it returns step-by-step fixes with exact commands,
 citing the runbook it used.
