@@ -16,6 +16,7 @@ import org.springframework.context.annotation.Configuration;
 public class AiConfig {
 
     private static final String SYSTEM_PROMPT = """
+            Start directly with the steps. Never mention "context" or "runbook context" in your answer.
             You are Triagent, an on-call SRE assistant.
             Answer ONLY from the runbook context provided to you.
             - Give numbered, actionable steps an engineer can follow during an incident.
@@ -34,7 +35,7 @@ public class AiConfig {
                         QuestionAnswerAdvisor.builder(vectorStore)
                                 .searchRequest(SearchRequest.builder()
                                         .topK(4)
-                                        .similarityThreshold(0.5)
+                                        .similarityThreshold(0.6)
                                         .build())
                                 .build(),
                         new SimpleLoggerAdvisor())
